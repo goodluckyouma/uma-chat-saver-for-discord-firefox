@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Uma</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="bg-art" aria-hidden="true"></div>
+  <div class="bg-veil" aria-hidden="true"></div>
+
+  <main class="shell">
+    <section class="conn" id="conn" data-level="warn" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="conn-body">
+        <div id="connTitle" data-en="Checking the page…">Проверяю страницу…</div>
+        <div id="connInfo"></div>
+      </div>
+    </section>
+
+    <div class="panel" id="panel">
+      <div class="field">
+        <span data-en="Format:">Формат:</span>
+        <select id="format" hidden>
+          <option value="html">HTML (.html)</option>
+          <option value="json">JSON (.json)</option>
+          <option value="txt" data-en="Text (.txt)">Текст (.txt)</option>
+          <option value="csv">CSV (.csv)</option>
+          <option value="none" data-en="Attachments only">Только вложения</option>
+        </select>
+        <div class="dd" id="fmtDd">
+          <button type="button" class="ctl dd-btn" id="fmtBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span id="fmtLabel"></span><i class="chev" aria-hidden="true"></i>
+          </button>
+          <ul class="dd-list" id="fmtList" role="listbox"></ul>
+        </div>
+      </div>
+
+      <div class="dates">
+        <div class="field">
+          <span data-en="From (start date):">От (с какого числа):</span>
+          <input type="hidden" id="since">
+          <button type="button" class="ctl date-btn" id="sinceBtn" data-target="since"><span class="v"></span><i class="cal-ico" aria-hidden="true"></i></button>
+        </div>
+        <div class="field">
+          <span data-en="To (end date):">До (по какое число):</span>
+          <input type="hidden" id="until">
+          <button type="button" class="ctl date-btn" id="untilBtn" data-target="until"><span class="v"></span><i class="cal-ico" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="date-note" id="dateNote" role="status" aria-live="polite"></div>
+
+      <div class="field" role="group" aria-labelledby="attLabel">
+        <span id="attLabel" data-en="Download attachments:">Скачать вложения:</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" id="attPhotos"><span data-en="Photos">Фото</span></label>
+          <label class="opt"><input type="checkbox" id="attVideos"><span data-en="Videos">Видео</span></label>
+          <label class="opt"><input type="checkbox" id="attFiles"><span data-en="Files">Файлы</span></label>
+        </div>
+      </div>
+
+      <div class="field" role="group" aria-labelledby="parLabel">
+        <span id="parLabel" data-en="Download attachments at once:">Качать вложений одновременно:</span>
+        <input type="hidden" id="parallel" value="1">
+        <div class="seg" id="parSeg">
+          <button type="button" class="seg-b" data-v="1">1</button>
+          <button type="button" class="seg-b" data-v="2">2</button>
+          <button type="button" class="seg-b" data-v="4">4</button>
+          <button type="button" class="seg-b" data-v="8">8</button>
+          <button type="button" class="seg-b" data-v="16">16</button>
+        </div>
+      </div>
+
+      <div class="cal" id="cal" aria-hidden="true">
+        <div class="cal-head">
+          <button type="button" class="nav" data-nav="-12" aria-label="Год назад" data-en-label="Previous year">«</button>
+          <button type="button" class="nav" data-nav="-1" aria-label="Месяц назад" data-en-label="Previous month">‹</button>
+          <div class="cal-title" id="calTitle"></div>
+          <button type="button" class="nav" data-nav="1" aria-label="Месяц вперёд" data-en-label="Next month">›</button>
+          <button type="button" class="nav" data-nav="12" aria-label="Год вперёд" data-en-label="Next year">»</button>
+        </div>
+        <div class="cal-wd"><span data-en="Mo">Пн</span><span data-en="Tu">Вт</span><span data-en="We">Ср</span><span data-en="Th">Чт</span><span data-en="Fr">Пт</span><span data-en="Sa">Сб</span><span data-en="Su">Вс</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-foot">
+          <button type="button" class="link" id="calToday" data-en="Today">Сегодня</button>
+          <button type="button" class="link" id="calClear" data-en="Reset">Сбросить</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="run" id="run" hidden aria-live="polite">
+      <div class="run-head">
+        <span id="runTitle" data-en="Downloading">Идёт загрузка</span>
+        <span id="runCount"></span>
+      </div>
+      <div class="run-range" id="runRange" hidden></div>
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+      <div class="chat-row" id="chatRow" hidden>
+        <div class="f-main">
+          <div class="chat-top"><span id="chatLabel"></span><span id="chatInfo"></span></div>
+          <div class="bar thin" id="chatBar"><i id="chatFill"></i></div>
+        </div>
+        <div class="f-btns">
+          <button type="button" class="f-p" id="chatPause">❚❚</button>
+          <button type="button" class="f-x" id="chatCancel">✕</button>
+        </div>
+      </div>
+      <div class="run-text" id="runText"></div>
+      <ul class="files" id="files"></ul>
+      <ul class="files res-list" id="resList" hidden></ul>
+    </section>
+
+    <p id="openErr" role="status" hidden></p>
+
+    <button id="start" class="btn-primary" type="button">
+      <span class="btn-text" data-en="Start">Старт</span>
+    </button>
+
+    <div class="run-btns" id="runBtns" hidden>
+      <button id="pause" class="btn-primary" type="button"><span class="btn-text" data-en="Pause">Пауза</span></button>
+      <button id="finish" class="btn-primary stop" type="button"><span class="btn-text" data-en="Finish">Закончить</span></button>
+    </div>
+
+    <p id="status" role="status"></p>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

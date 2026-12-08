@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Uma - Chat Saver for Discord"
+  },
+  "extDescription": {
+    "message": "Saves the history of the open Discord channel as JSON, TXT, CSV or HTML together with attachments. No limits."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Uma - Загрузчик чатов дискорд"
+  },
+  "extDescription": {
+    "message": "Сохраняет историю открытого канала Discord в JSON, TXT, CSV или HTML вместе с вложениями. Без лимитов."
+  }
+}
